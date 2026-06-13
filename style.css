@@ -1,0 +1,549 @@
+/* =========================================================
+   Bengissh Soundboard — Stil Dosyası
+   ========================================================= */
+
+/* ----- CSS Değişkenleri (Tema) ----- */
+:root {
+  /* Arka plan renkleri */
+  --bg-primary: #0d0d1a;
+  --bg-secondary: #141428;
+  --bg-gradient: linear-gradient(145deg, #0d0d1a 0%, #1a1a2e 50%, #16213e 100%);
+
+  /* Buton renkleri */
+  --btn-red-dark: #8b0000;
+  --btn-red-mid: #cc0000;
+  --btn-red-light: #ff1a1a;
+  --btn-red-highlight: #ff6666;
+  --btn-red-glow: rgba(255, 0, 0, 0.4);
+
+  /* Platform renkleri */
+  --platform-dark: #1a1a1a;
+  --platform-mid: #2a2a2a;
+  --platform-light: #3a3a3a;
+
+  /* Metin renkleri */
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.5);
+  --text-accent: #ff4444;
+
+  /* Font */
+  --font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+
+  /* Buton boyutları */
+  --btn-size: 260px;
+  --btn-size-mobile: 200px;
+}
+
+/* ----- Reset & Temel ----- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* ----- Arka plan parçacıkları ----- */
+.bg-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ----- Ana konteyner ----- */
+.container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 24px;
+  text-align: center;
+  width: 100%;
+  max-width: 600px;
+}
+
+/* ----- Doğum günü başlığı ----- */
+.birthday-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  animation: birthdayFadeIn 1s ease both;
+}
+
+@keyframes birthdayFadeIn {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.birthday-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  background: linear-gradient(135deg, #ff9a9e 0%, #ffd6b3 40%, #ff6b9d 70%, #c44dff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 12px rgba(255, 100, 150, 0.35));
+  animation: shimmerText 4s ease-in-out infinite alternate;
+}
+
+@keyframes shimmerText {
+  0%   { filter: drop-shadow(0 2px 12px rgba(255, 100, 150, 0.35)); }
+  100% { filter: drop-shadow(0 2px 24px rgba(196, 77, 255, 0.55)); }
+}
+
+.birthday-emoji {
+  font-size: 2rem;
+  animation: bounceEmoji 1.8s ease-in-out infinite;
+  display: inline-block;
+}
+
+.birthday-emoji:last-child {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounceEmoji {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50%       { transform: translateY(-6px) rotate(5deg); }
+}
+
+/* ----- Sayfa başlığı ----- */
+.page-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  user-select: none;
+}
+
+.title-icon {
+  font-size: 1.6rem;
+  animation: pulseIcon 2s ease-in-out infinite;
+}
+
+@keyframes pulseIcon {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* ----- Buton sahne alanı ----- */
+.button-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--btn-size);
+  height: var(--btn-size);
+}
+
+/* ----- Buton platformu (alt gölge) ----- */
+.button-platform {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--btn-size) - 20px);
+  height: calc(var(--btn-size) - 20px);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    var(--platform-mid) 0%,
+    var(--platform-dark) 70%,
+    transparent 100%
+  );
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.6),
+    0 8px 40px rgba(0, 0, 0, 0.4);
+  z-index: 0;
+}
+
+/* ----- Ana kırmızı buton ----- */
+.mega-button {
+  position: relative;
+  z-index: 1;
+  width: var(--btn-size);
+  height: var(--btn-size);
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  /* 3D kırmızı gradyan — resimdeki gibi derin parlak kırmızı */
+  background:
+    radial-gradient(
+      ellipse at 50% 35%,
+      var(--btn-red-highlight) 0%,
+      var(--btn-red-light) 15%,
+      var(--btn-red-mid) 45%,
+      var(--btn-red-dark) 100%
+    );
+
+  /* 3D gölge efekti */
+  box-shadow:
+    /* İç parlama */
+    inset 0 -8px 16px rgba(0, 0, 0, 0.4),
+    inset 0 8px 16px rgba(255, 100, 100, 0.2),
+    /* Dış gölge */
+    0 6px 0 #5a0000,
+    0 8px 4px rgba(0, 0, 0, 0.5),
+    0 12px 24px rgba(0, 0, 0, 0.4),
+    /* Kırmızı parıltı */
+    0 0 60px var(--btn-red-glow),
+    0 0 120px rgba(255, 0, 0, 0.15);
+
+  /* Geçiş animasyonu */
+  transition:
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+
+  /* Metin stili */
+  font-family: var(--font-family);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(255, 100, 100, 0.3);
+  letter-spacing: 2px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ----- Parlak üst yansıma (highlight) ----- */
+.button-highlight {
+  position: absolute;
+  top: 12%;
+  left: 20%;
+  width: 60%;
+  height: 35%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  transition: opacity 0.1s ease;
+}
+
+/* ----- Buton etiket metni ----- */
+.button-label {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ----- Hover efekti ----- */
+.mega-button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 -8px 16px rgba(0, 0, 0, 0.4),
+    inset 0 8px 16px rgba(255, 100, 100, 0.25),
+    0 8px 0 #5a0000,
+    0 10px 4px rgba(0, 0, 0, 0.5),
+    0 16px 32px rgba(0, 0, 0, 0.4),
+    0 0 80px rgba(255, 0, 0, 0.5),
+    0 0 160px rgba(255, 0, 0, 0.2);
+}
+
+/* ----- Basma (active) efekti — buton çöker ----- */
+.mega-button:active,
+.mega-button.pressed {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 -4px 8px rgba(0, 0, 0, 0.4),
+    inset 0 4px 8px rgba(255, 100, 100, 0.15),
+    0 2px 0 #5a0000,
+    0 3px 2px rgba(0, 0, 0, 0.5),
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(255, 0, 0, 0.35),
+    0 0 80px rgba(255, 0, 0, 0.1);
+}
+
+.mega-button:active .button-highlight,
+.mega-button.pressed .button-highlight {
+  opacity: 0.6;
+}
+
+/* ----- Dalga efekti (ripple) ----- */
+.mega-button::after {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 50, 50, 0);
+  animation: none;
+  pointer-events: none;
+}
+
+.mega-button.ripple::after {
+  animation: rippleOut 0.6s ease-out;
+}
+
+@keyframes rippleOut {
+  0% {
+    border-color: rgba(255, 50, 50, 0.6);
+    transform: scale(0.95);
+  }
+  100% {
+    border-color: rgba(255, 50, 50, 0);
+    transform: scale(1.3);
+  }
+}
+
+/* ----- Şu an çalan ses bilgisi ----- */
+.now-playing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  min-height: 48px;
+  max-width: 90vw;
+  transition: all 0.3s ease;
+}
+
+.now-playing.active {
+  background: rgba(255, 50, 50, 0.08);
+  border-color: rgba(255, 50, 50, 0.15);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  flex-shrink: 0;
+  transition: background 0.3s ease;
+}
+
+.now-playing.active .pulse-dot {
+  background: #ff4444;
+  animation: pulseDot 1s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+.now-playing-text {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.3s ease;
+}
+
+.now-playing.active .now-playing-text {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ----- Footer ----- */
+.footer {
+  margin-top: 8px;
+}
+
+.footer p {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+
+/* =============================================
+   Ekran yakalama animasyonu — buton basıldığında
+   ekranın kenarlarında kısa bir flash
+   ============================================= */
+.screen-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 0, 0, 0.08) 0%,
+    transparent 70%
+  );
+  animation: flashFade 0.4s ease-out forwards;
+}
+
+@keyframes flashFade {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* =============================================
+   Responsive Tasarım
+   ============================================= */
+
+/* Küçük masaüstü / tablet */
+@media (max-width: 768px) {
+  :root {
+    --btn-size: 220px;
+  }
+
+  .page-title {
+    font-size: 1.1rem;
+    letter-spacing: 4px;
+  }
+
+  .birthday-text {
+    font-size: 1.9rem;
+  }
+
+  .birthday-emoji {
+    font-size: 1.6rem;
+  }
+
+  .mega-button {
+    font-size: 1.3rem;
+  }
+
+  .container {
+    gap: 24px;
+  }
+}
+
+/* Mobil */
+@media (max-width: 480px) {
+  :root {
+    --btn-size: var(--btn-size-mobile);
+  }
+
+  .page-title {
+    font-size: 0.95rem;
+    letter-spacing: 3px;
+  }
+
+  .birthday-text {
+    font-size: 1.55rem;
+  }
+
+  .birthday-emoji {
+    font-size: 1.3rem;
+  }
+
+  .mega-button {
+    font-size: 1.1rem;
+  }
+
+  .container {
+    gap: 20px;
+    padding: 16px;
+  }
+
+  .now-playing {
+    padding: 10px 18px;
+  }
+
+  .now-playing-text {
+    font-size: 0.78rem;
+  }
+}
+
+/* Çok küçük ekranlar */
+@media (max-width: 360px) {
+  :root {
+    --btn-size: 170px;
+  }
+
+  .mega-button {
+    font-size: 1rem;
+  }
+}
+
+/* Yüksekliği düşük ekranlar (landscape mobil) */
+@media (max-height: 500px) {
+  :root {
+    --btn-size: 160px;
+  }
+
+  .container {
+    gap: 12px;
+  }
+
+  .page-title {
+    font-size: 0.85rem;
+  }
+
+  .mega-button {
+    font-size: 0.95rem;
+  }
+}
+
+/* ----- Erişilebilirlik: Hareket azaltma tercihi ----- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

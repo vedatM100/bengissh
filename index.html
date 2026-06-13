@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Bengissh Meme Soundboard - Eğlenceli ses efektleri için büyük kırmızı butona bas!">
+    <title>BAS ❤️ | Bengissh Soundboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===== Arka plan parçacık efekti ===== -->
+    <div class="bg-particles" id="bgParticles" aria-hidden="true"></div>
+
+    <!-- ===== Ana içerik ===== -->
+    <main class="container">
+
+        <!-- Doğum günü mesajı -->
+        <div class="birthday-heading">
+            <span class="birthday-emoji">🎂</span>
+            <p class="birthday-text">Doğum günün kutlu olsun</p>
+            <span class="birthday-emoji">🎉</span>
+        </div>
+
+        <!-- Üst başlık -->
+        <h1 class="page-title">
+            <span class="title-icon">🔊</span>
+            SOUNDBOARD
+        </h1>
+
+        <!-- Buton alanı -->
+        <div class="button-stage">
+            <!-- Butonun altındaki platform/gölge -->
+            <div class="button-platform"></div>
+
+            <!-- Ana kırmızı buton -->
+            <button class="mega-button" id="megaButton" type="button" aria-label="Rastgele ses çal">
+                <span class="button-highlight"></span>
+                <span class="button-label">BANA BAS</span>
+            </button>
+        </div>
+
+        <!-- Şu an çalan ses bilgisi -->
+        <div class="now-playing" id="nowPlaying">
+            <span class="pulse-dot"></span>
+            <span class="now-playing-text" id="nowPlayingText">Bir sese bas!</span>
+        </div>
+
+        <!-- Alt bilgi -->
+        <footer class="footer">
+            <p>🎧 <span id="soundCount">0</span> ses efekti yüklü</p>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
